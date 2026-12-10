@@ -2,7 +2,9 @@
 
 一个 Chrome / Edge 扩展（Manifest V3）：把一段**原始 HTTP 报文**直接发出去，回来自动识别格式、美化排版、乱码自动修成中文，还能当网页渲染预览；带**请求历史**和**请求/响应导出**。
 
-![界面预览](preview-demo.png)
+![HTML 美化效果](screenshots/screenshot-2-html-pretty.png)
+
+![网页渲染预览](screenshots/screenshot-3-render-preview.png)
 
 ## 怎么装
 1. 打开 `chrome://extensions`（Edge 是 `edge://extensions`），右上角打开「开发者模式」。
