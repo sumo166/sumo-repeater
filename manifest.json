@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "sumo浏览器报文重放器",
+  "version": "1.1.1",
+  "description": "直接发送 GET/POST 原始 HTTP 报文；返回内容自动识别格式并美化、乱码自动修复成中文，支持页面渲染预览。",
+  "permissions": ["storage", "system.display"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "打开靖位 Repeater 窗口",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": { "service_worker": "background.js" }
+}
