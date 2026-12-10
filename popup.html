@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sumo浏览器报文重放器</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">sumo浏览器报文重放器 <span class="sub">Repeater</span></div>
+    <div class="top-actions">
+      <select id="exportRange" class="mini-select" title="导出范围">
+        <option value="both">请求+响应</option>
+        <option value="req">仅请求</option>
+        <option value="resp">仅响应</option>
+      </select>
+      <select id="exportFormat" class="mini-select" title="导出格式">
+        <option value="txt">TXT</option>
+        <option value="json">JSON</option>
+        <option value="html">HTML</option>
+      </select>
+      <button id="btnExport" class="ghost" title="按所选范围与格式导出">导出</button>
+      <button id="btnHistory" class="ghost" title="显示/隐藏历史记录">历史</button>
+      <button id="btnSend" class="primary">发送 ▶</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 历史侧栏 -->
+    <aside id="historyPanel" class="history hidden">
+      <div class="history-head">
+        <span>请求历史</span>
+        <button id="btnClearHistory" class="ghost mini-btn" title="清空全部历史">清空</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+      <div class="history-empty" id="historyEmpty">还没有记录，发送一次就会出现在这里。</div>
+    </aside>
+
+    <main class="split">
+      <!-- 左：请求 -->
+      <section class="pane req">
+        <div class="pane-head">
+          <span>原始报文</span>
+          <div class="tools">
+            <label class="mini">协议
+              <select id="scheme">
+                <option value="https">https</option>
+                <option value="http">http</option>
+              </select>
+            </label>
+            <button id="btnLoadSample" class="ghost" title="填入示例报文">示例</button>
+
+          </div>
+        </div>
+        <textarea id="rawReq" spellcheck="false" placeholder="GET / HTTP/1.1&#10;Host: example.com&#10;User-Agent: jingwei-repeater/1.0&#10;Accept: */*&#10;&#10;"></textarea>
+        <div class="hint">第一行：方法 路径 HTTP/1.1；空一行后为请求体。GET/POST/PUT… 均可。</div>
+      </section>
+
+      <!-- 右：响应 -->
+      <section class="pane resp">
+        <div class="pane-head">
+          <span>返回结果</span>
+          <div class="tools">
+            <div class="tabs" id="viewTabs">
+              <button class="tab active" data-view="pretty">美化</button>
+              <button class="tab" data-view="raw">原始</button>
+              <button class="tab" data-view="preview">预览</button>
+            </div>
+            <label class="mini">编码
+              <select id="charset">
+                <option value="auto">自动</option>
+                <option value="utf-8">UTF-8</option>
+                <option value="gb18030">GBK/GB18030</option>
+                <option value="big5">Big5</option>
+              </select>
+            </label>
+
+          </div>
+        </div>
+
+        <div class="status" id="statusBar">就绪</div>
+
+        <div class="resp-body">
+          <pre id="prettyView" class="view"><code></code></pre>
+          <pre id="rawView" class="view hidden"><code></code></pre>
+          <iframe id="previewView" class="view hidden" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="lib/http-parse.js"></script>
+  <script src="lib/encoding.js"></script>
+  <script src="lib/format.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
